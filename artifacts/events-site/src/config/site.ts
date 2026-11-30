@@ -10,7 +10,7 @@ export const siteConfig = {
     phone: "+250 700 000 000",
     /** International format, digits only — used for https://wa.me/<number> */
     whatsapp: "250700000000",
-    email: "hello@nexusyouth.example",
+    email: "mohammedsalahalden05@gmail.com",
   },
   social: {
     instagram: "https://instagram.com/",
