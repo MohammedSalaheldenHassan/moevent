@@ -20,14 +20,14 @@ function parseRoleBody(body: string, url: string): { profile: Profile | null; hi
     return {
       profile: null,
       hint:
-        `That URL returned a web page (HTML), not the JSON API — usually the static frontend or the wrong Railway service. Point VITE_API_BASE at the service that runs the Node/Express API only. Check in a new tab: ${url.replace(/\/auth\/role$/, "/healthz")} must return JSON like {"status":"ok"}.`,
+        `That URL returned a web page (HTML), not the JSON API — usually the static frontend or the wrong Render service. Point VITE_API_BASE at the service that runs the Node/Express API only. Check in a new tab: ${url.replace(/\/auth\/role$/, "/healthz")} must return JSON like {"status":"ok"}.`,
     };
   }
   if (t.startsWith("<")) {
     return {
       profile: null,
       hint:
-        `That URL returned HTML, not JSON. Fix VITE_API_BASE to your API Railway hostname (not the static site). Verify: …/api/healthz returns JSON.`,
+        `That URL returned HTML, not JSON. Fix VITE_API_BASE to your API Render hostname (not the static site). Verify: …/api/healthz returns JSON.`,
     };
   }
   try {
@@ -109,21 +109,21 @@ async function fetchProfileFromApi(
         }
         return {
           profile: null,
-          hint: `Wrong API URL (HTTP 404). Tried: ${url}. Set VITE_API_BASE to your Railway API hostname, redeploy the frontend, and open /api/healthz on that host to confirm.`,
+          hint: `Wrong API URL (HTTP 404). Tried: ${url}. Set VITE_API_BASE to your Render API hostname, redeploy the frontend, and open /api/healthz on that host to confirm.`,
         };
       }
 
       if (res.status === 500 && apiErr.includes("SUPABASE_SERVICE_ROLE_KEY")) {
         return {
           profile: null,
-          hint: "API is missing SUPABASE_SERVICE_ROLE_KEY. Add it in Railway (API service) and redeploy.",
+          hint: "API is missing SUPABASE_SERVICE_ROLE_KEY. Add it in Render (API service) and redeploy.",
         };
       }
 
       if (res.status >= 400 && bodyText.includes("Cannot GET")) {
         return {
           profile: null,
-          hint: `Wrong API path. Tried: ${url}. Set VITE_API_BASE to your API origin (e.g. https://xxx.up.railway.app), rebuild the frontend.`,
+          hint: `Wrong API path. Tried: ${url}. Set VITE_API_BASE to your API origin (e.g. https://xxx.onrender.com), rebuild the frontend.`,
         };
       }
 
