@@ -11,7 +11,7 @@ import { siteConfig } from "@/config/site";
  * Keep it true to the code: if what we collect, who processes it, or how long
  * it is kept changes, update this page and LAST_UPDATED.
  */
-const LAST_UPDATED = "2026-11-05";
+const LAST_UPDATED = "2026-12-01";
 
 type Section = { id: string; title: string; body: (string | string[])[] };
 
@@ -67,7 +67,7 @@ function content(lang: Lang, email: string): { title: string; intro: string; upd
             "لا نبيع بياناتك ولا نشاركها مع المعلنين، ولا يحتوي الموقع أو التطبيق على إعلانات أو أدوات تحليل من أطراف ثالثة. نستعين بمزوّدي الخدمات التالية لتشغيل الخدمة فقط:",
             [
               "Supabase: قاعدة البيانات وتسجيل دخول فريق العمل.",
-              "Railway: استضافة الموقع والخادم.",
+              "Render: استضافة الموقع والخادم.",
               "مزوّد البريد الإلكتروني (Brevo): لإرسال التذاكر إلى بريدك.",
               "Cloudflare Turnstile: للتحقّق من أن الحجز ليس آلياً.",
               "OpenStreetMap وGoogle Fonts: لعرض خريطة موقع الفعالية والخطوط، ويتلقّيان عنوان IP الخاص بك عند تحميلها.",
@@ -159,7 +159,7 @@ function content(lang: Lang, email: string): { title: string; intro: string; upd
           "We don't sell your data or share it with advertisers, and neither the website nor the app contains ads or third-party analytics. We use these service providers only to run the service:",
           [
             "Supabase: database and staff sign-in.",
-            "Railway: hosting for the website and server.",
+            "Render: hosting for the website and server.",
             "Our email provider (Brevo): sending tickets to your inbox.",
             "Cloudflare Turnstile: checking that a booking isn't automated.",
             "OpenStreetMap and Google Fonts: the venue map and fonts. They receive your IP address when these load.",
