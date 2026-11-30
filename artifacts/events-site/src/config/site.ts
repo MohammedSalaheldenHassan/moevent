@@ -7,15 +7,15 @@
 export const siteConfig = {
   contact: {
     /** Shown as-is and dialled via tel: */
-    phone: "+250 700 000 000",
+    phone: "",
     /** International format, digits only — used for https://wa.me/<number> */
-    whatsapp: "250700000000",
+    whatsapp: "",
     email: "mohammedsalahalden05@gmail.com",
   },
   social: {
-    instagram: "https://instagram.com/",
-    facebook: "https://facebook.com/",
-    x: "https://x.com/",
+    instagram: "",
+    facebook: "",
+    x: "",
   },
   /** Most tickets one booking can reserve (also the group-booking FAQ answer). */
   maxTicketsPerBooking: 6,
